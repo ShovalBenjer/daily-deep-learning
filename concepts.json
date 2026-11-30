@@ -8548,6 +8548,50 @@
     "c-type-ii-error"
    ],
    "node": "prob-stats"
+  },
+  {
+   "id": "c-mcp-client",
+   "t": "MCP Client",
+   "he": "לקוח MCP",
+   "d": "הרכיב שחי בתוך ה-host ומנהל connection בודד לשרת MCP אחד, מתרגם בין LLM ל-JSON-RPC",
+   "rel": [
+    "c-mcp-protocol",
+    "c-agent-loop"
+   ],
+   "node": "agents-loop"
+  },
+  {
+   "id": "c-mcp-host",
+   "t": "MCP Host",
+   "he": "מארח MCP",
+   "d": "האפליקציה שמריצה LLM ומנהלת clients, למשל Claude Desktop או Claude Code",
+   "rel": [
+    "c-mcp-client",
+    "c-mcp-protocol"
+   ],
+   "node": "agents-loop"
+  },
+  {
+   "id": "c-mcp-initialization",
+   "t": "MCP Initialization",
+   "he": "אתחול MCP",
+   "d": "握手בין client לשרת: חליפת protocolVersion, capabilities, ו-initialized notification",
+   "rel": [
+    "c-mcp-client",
+    "c-mcp-protocol"
+   ],
+   "node": "agents-loop"
+  },
+  {
+   "id": "c-mcp-sampling",
+   "t": "MCP Sampling",
+   "he": "דגימת MCP",
+   "d": "יכולת שמאפשרת ל-server לבקש inference מה-LLM של ה-host דרך sampling/createMessage",
+   "rel": [
+    "c-mcp-client",
+    "c-mcp-host"
+   ],
+   "node": "agents-loop"
   }
  ]
 }

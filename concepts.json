@@ -8636,6 +8636,52 @@
         "c-sample-size-ab"
       ],
       "node": "prob-stats"
+    },
+    {
+      "id": "psp",
+      "t": "PSP",
+      "he": "ספק שירותי תשלום",
+      "d": "ישות עם רישיון רגולטורי המתחברת ל-VISA/Mastercard/ACH. מחזירה payment token במקום לשמור פרטי כרטיס.",
+      "rel": [
+        "idempotency-key",
+        "payment-reconciliation"
+      ],
+      "node": "sysdesign"
+    },
+    {
+      "id": "double-entry-ledger",
+      "t": "Double-Entry Ledger",
+      "he": "ספר חשבונות כפול",
+      "d": "כל תנועת כסף רושמת DEBIT ו-CREDIT תואמים. סכום DEBIT = סכום CREDIT תמיד; שבר ב-invariant חושף שגיאה.",
+      "rel": [
+        "psp",
+        "payment-reconciliation"
+      ],
+      "node": "sysdesign"
+    },
+    {
+      "id": "payment-reconciliation",
+      "t": "Payment Reconciliation",
+      "he": "פיוס תשלומים",
+      "d": "השוואה יומית בין רשומות פנימיות לדוח ה-PSP. כל פער מייצר אלרט פיננסי.",
+      "rel": [
+        "double-entry-ledger",
+        "psp"
+      ],
+      "node": "sysdesign"
+    },
+    {
+      "id": "payment-system",
+      "t": "Payment System",
+      "he": "מערכת תשלומים",
+      "d": "ארכיטקטורת pay-in/pay-out עם PSP, double-entry ledger ו-idempotency. כוללת wallet service ו-reconciliation.",
+      "rel": [
+        "psp",
+        "double-entry-ledger",
+        "idempotency-key",
+        "payment-reconciliation"
+      ],
+      "node": "sysdesign"
     }
   ]
 }

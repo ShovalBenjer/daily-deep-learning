@@ -8683,5 +8683,35 @@
       ],
       "node": "sysdesign"
     }
-  ]
+  ],
+  "c-verification": {
+    "t": "Verification",
+    "he": "אימות",
+    "d": "בדיקה אחרי פעולה שהתוצאה עונה על הדרישה; מבדיל בין 'ניסינו' לבין 'הצלחנו לפי קריטריון מוגדר'",
+    "rel": [
+      "c-agentic-loop-term",
+      "c-loop-termination"
+    ],
+    "node": "agents-loop"
+  },
+  "c-self-verification": {
+    "t": "Self-Verification",
+    "he": "אימות עצמי",
+    "d": "קריאה נוספת למודל לבדיקת פלטו הקודם; סובל מ-confirmation bias ואינו רואה את מצב ה-system האמיתי",
+    "rel": [
+      "c-verification",
+      "c-external-verification"
+    ],
+    "node": "agents-loop"
+  },
+  "c-external-verification": {
+    "t": "External Verification",
+    "he": "אימות חיצוני",
+    "d": "הפעלת הפעולה ובדיקת תוצאתה מחוץ ל-LLM: exit codes, DB queries, schema validators -- ground truth",
+    "rel": [
+      "c-verification",
+      "c-self-verification"
+    ],
+    "node": "agents-loop"
+  }
 }

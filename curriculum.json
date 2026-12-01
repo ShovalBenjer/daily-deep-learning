@@ -7114,7 +7114,7 @@
       "tree": "pvp",
       "node": "agents-loop",
       "kind": "concept",
-      "status": "active",
+      "status": "fresh",
       "difficulty": 6,
       "skills": [
         "agents-orch",
@@ -7137,9 +7137,9 @@
       "estMin": 10,
       "depthEstMin": 35,
       "body": {
-        "status": "pending",
-        "generated": null,
-        "hash": null
+        "status": "fresh",
+        "generated": "2026-12-01T03:38:50.744122Z",
+        "hash": "9e22061fc5a66d"
       }
     },
     {

@@ -121,3 +121,5 @@ out = attn @ V
 ```concepts
 {"items":[{"id":"c-sliding-window-attn","t":"Sliding Window Attention","he":"קשב חלון מחליק","d":"כל טוקן שם לב רק לשכניו בתוך חלון ברוחב w, מה שמוריד את מורכבות ה-attention מ-O(n²) ל-O(n·w)","rel":["c-kv-cache","c-mha","c-local-attention"],"node":"llm-core"},{"id":"c-local-attention","t":"Local Attention","he":"קשב מקומי","d":"מנגנון attention שמגביל כל טוקן לאינטראקציה עם שכנים קרובים בלבד, בניגוד ל-global attention","rel":["c-sliding-window-attn","c-mha"],"node":"llm-core"}]}
 ```
+
+<!-- audited -->

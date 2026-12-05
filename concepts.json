@@ -8823,6 +8823,41 @@
         "c-mha"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-sparse-attention",
+      "t": "Sparse Attention",
+      "he": "קשב דליל",
+      "d": "דפוס attention שמחשב רק תת-קבוצה מובנית של זוגות (i,j), מוריד עלות מ-O(n²) ל-O(n·k)",
+      "rel": [
+        "c-local-attention",
+        "c-sliding-window-attn",
+        "c-mha"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-global-attention",
+      "t": "Global Token",
+      "he": "טוקן גלובלי",
+      "d": "טוקן שרואה ומוראה מכל טוקן ברצף; מאפשר זרימת מידע ארוכת-טווח ב-Longformer ו-BigBird",
+      "rel": [
+        "c-sparse-attention",
+        "c-sliding-window-attn"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-bigbird-pattern",
+      "t": "BigBird Pattern",
+      "he": "דפוס BigBird",
+      "d": "שילוב local+global+random attention; הוכח כ-Turing Complete עבור attention, מוריד עלות ל-O(n)",
+      "rel": [
+        "c-sparse-attention",
+        "c-global-attention",
+        "c-local-attention"
+      ],
+      "node": "llm-core"
     }
   ],
   "c-verification": {

@@ -5640,6 +5640,50 @@
         "limit-order"
       ],
       "node": "sysdesign"
+    },
+    {
+      "id": "c-mcp-stdio",
+      "t": "MCP stdio transport",
+      "he": "הובלת stdio",
+      "d": "transport מקומי: ה-client מריץ את ה-MCP server כ-subprocess ומתקשר איתו דרך stdin/stdout ב-JSON lines",
+      "rel": [
+        "c-mcp-transport",
+        "c-mcp-server"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-mcp-sse",
+      "t": "MCP SSE transport",
+      "he": "הובלת SSE",
+      "d": "transport רשתי מקורי: client שולח POST ל-endpoint, server דוחף תשובות דרך Server-Sent Events stream",
+      "rel": [
+        "c-mcp-transport",
+        "c-mcp-streamable-http"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-mcp-streamable-http",
+      "t": "MCP Streamable HTTP",
+      "he": "Streamable HTTP",
+      "d": "transport רשתי מ-spec 2025-03-26: POST ל-/mcp, server עונה ב-JSON או SSE לפי הצורך; מתאים לסביבות serverless",
+      "rel": [
+        "c-mcp-sse",
+        "c-mcp-transport"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-mcp-lifecycle",
+      "t": "MCP initialize lifecycle",
+      "he": "מחזור חיים של initialize",
+      "d": "handshake חובה בפתיחת כל חיבור MCP: client שולח initialize, server עונה, client שולח initialized; רק אחר כך tools זמינים",
+      "rel": [
+        "c-mcp-transport",
+        "c-mcp-server"
+      ],
+      "node": "agents-loop"
     }
   ],
   "items": [

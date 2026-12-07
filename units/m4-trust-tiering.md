@@ -188,3 +188,4 @@ Validation בצד ה-API הוא שכבת הגנה על המערכת החיצונ
 ```concepts
 {"items":[{"id":"c-trust-tier","t":"Trust Tier","he":"דירוג אמון","d":"סיווג של כלי בלולאת סוכן לפי blast radius - טווח הנזק הבלתי הפיך שהוא יכול לגרום","rel":["c-agent-loop","c-blast-radius"],"node":"agents-loop"},{"id":"c-blast-radius","t":"Blast Radius","he":"טווח הנזק","d":"טווח הפגיעה הבלתי הפיך של פעולת סוכן: Tier 0 לאפס, Tier 1 למצב מקומי, Tier 2 לעולם חיצוני","rel":["c-trust-tier","c-human-in-the-loop"],"node":"agents-loop"},{"id":"c-least-privilege-tools","t":"Least Privilege for Tools","he":"הרשאה מינימלית לכלים","d":"סוכן מקבל רק את הכלים הנחוצים למשימה הנוכחית, לא כל מה שעשוי להיות שימושי; מצמצם blast radius פוטנציאלי","rel":["c-trust-tier","c-agent-architecture"],"node":"agents-loop"}]}
 ```
+<!-- audited -->

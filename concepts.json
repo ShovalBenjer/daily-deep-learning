@@ -8966,5 +8966,27 @@
       "c-self-verification"
     ],
     "node": "agents-loop"
+  },
+  "c-cla": {
+    "id": "c-cla",
+    "t": "Cross-Layer Attention",
+    "he": "שיתוף KV בין שכבות",
+    "d": "שיטה לשיתוף K ו-V מ-layer מנהיג עם שכבות follower כדי לצמצם KV cache",
+    "rel": [
+      "c-kv-cache",
+      "c-mqa",
+      "c-gqa"
+    ],
+    "node": "llm-core"
+  },
+  "c-kv-sharing-ratio": {
+    "id": "c-kv-sharing-ratio",
+    "t": "KV sharing ratio",
+    "he": "יחס שיתוף KV",
+    "d": "מספר השכבות בכל קבוצת CLA; פקטור החיסכון בזיכרון",
+    "rel": [
+      "c-cla"
+    ],
+    "node": "llm-core"
   }
 }

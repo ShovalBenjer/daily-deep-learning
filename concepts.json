@@ -8935,6 +8935,94 @@
         "c-local-attention"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "la-linear-map",
+      "t": "Linear Map",
+      "he": "מיפוי לינארי",
+      "d": "פונקציה T(cv+u)=cT(v)+T(u); כל מטריצה מגדירה מיפוי לינארי",
+      "rel": [
+        "la-vector-spaces",
+        "la-matrix-multiplication"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-matrix-multiplication",
+      "t": "Matrix Multiplication",
+      "he": "כפל מטריצות",
+      "d": "(AB)_{ij}=sum_l a_{il}b_{lj}; רכיב הוא מכפלה פנימית שורה-עמודה; לא חילופי",
+      "rel": [
+        "la-linear-map",
+        "la-column-space"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-transpose",
+      "t": "Transpose",
+      "he": "טרנספוז",
+      "d": "A^T: חלפת שורות ועמודות; (AB)^T=B^T A^T",
+      "rel": [
+        "la-matrix-multiplication"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-column-space",
+      "t": "Column Space",
+      "he": "מרחב עמודות",
+      "d": "כל הפלטים האפשריים Ax; span של עמודות A",
+      "rel": [
+        "la-linear-map",
+        "la-null-space",
+        "la-rank"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-null-space",
+      "t": "Null Space",
+      "he": "מרחב אפסי",
+      "d": "כל הקלטים x שמקיימים Ax=0; ממד משלים ל-rank",
+      "rel": [
+        "la-column-space",
+        "la-rank"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-rank",
+      "t": "Rank",
+      "he": "דרגה",
+      "d": "מספר העמודות הבלתי-תלויות של מטריצה; dim(col(A))",
+      "rel": [
+        "la-column-space",
+        "la-null-space",
+        "la-matrix-inverse"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-matrix-inverse",
+      "t": "Matrix Inverse",
+      "he": "מטריצה הפוכה",
+      "d": "A^{-1} קיים אם ורק אם rank(A)=n; AA^{-1}=I",
+      "rel": [
+        "la-rank",
+        "la-identity-matrix"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-identity-matrix",
+      "t": "Identity Matrix",
+      "he": "מטריצת יחידה",
+      "d": "1 על האלכסון, 0 בשאר; IA=A=AI",
+      "rel": [
+        "la-matrix-inverse"
+      ],
+      "node": "math-la"
     }
   ],
   "c-verification": {

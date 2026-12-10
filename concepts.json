@@ -9023,6 +9023,73 @@
         "la-matrix-inverse"
       ],
       "node": "math-la"
+    },
+    {
+      "id": "eval-design",
+      "t": "Eval Design",
+      "he": "עיצוב הערכות",
+      "d": "תכנון מקרי בדיקה, קריטריונים ו-harness לסוכן AI",
+      "rel": [
+        "eval-harness",
+        "golden-dataset",
+        "llm-judge"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "golden-dataset",
+      "t": "Golden Dataset",
+      "he": "מערך נתונים זהב",
+      "d": "קבוצת דוגמאות {input, expected_output} מאומתות על ידי מומחה",
+      "rel": [
+        "eval-design",
+        "eval-coverage"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "eval-harness",
+      "t": "Eval Harness",
+      "he": "רתמת הערכה",
+      "d": "הקוד שמריץ את ה-dataset על הסוכן ומחשב ציון מצטבר",
+      "rel": [
+        "eval-design",
+        "eval-checker"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "eval-checker",
+      "t": "Checker",
+      "he": "בוחן הערכה",
+      "d": "פונקציה שמחליטה אם output עבר קריטריון (exact match, heuristic, LLM-judge)",
+      "rel": [
+        "llm-judge",
+        "eval-harness"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "llm-judge",
+      "t": "LLM-as-Judge",
+      "he": "מודל כשופט",
+      "d": "שימוש ב-LLM כ-checker לתשובות פתוחות שיש להן ניסוחים מרובים נכונים",
+      "rel": [
+        "eval-checker",
+        "eval-design"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "eval-coverage",
+      "t": "Eval Coverage",
+      "he": "כיסוי הערכה",
+      "d": "אחוז מרחב הקלטים שה-eval מכסה; מדד לאיזון הדוגמאות",
+      "rel": [
+        "eval-design",
+        "golden-dataset"
+      ],
+      "node": "agents-loop"
     }
   ],
   "c-verification": {

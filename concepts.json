@@ -5717,6 +5717,37 @@
         "c-agent-architecture"
       ],
       "node": "agents-loop"
+    },
+    {
+      "id": "c-tool-schema",
+      "t": "Tool Schema",
+      "he": "סכמת כלי",
+      "d": "JSON Schema שמגדיר את פרמטרי הקלט של tool; המודל מייצר JSON תואם ו-SDK מאמת לפני הרצה",
+      "rel": [
+        "c-tool-call"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-skill-file",
+      "t": "Skill File",
+      "he": "קובץ מיומנות",
+      "d": "קובץ Markdown תחת .claude/skills/ שמגדיר טריגר, הוראות וכלים; נטען בזמן אתחול לפני קבלת בקשה",
+      "rel": [
+        "c-agent-architecture"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-mcp-discovery",
+      "t": "MCP Discovery",
+      "he": "גילוי כלים",
+      "d": "תהליך tools/list בפתיחת חיבור MCP: ה-client שולח בקשה, ה-server מחזיר רשימת tools עם סכמות; מאפשר ניידות בין clients",
+      "rel": [
+        "c-mcp-server",
+        "c-mcp-protocol"
+      ],
+      "node": "agents-loop"
     }
   ],
   "items": [

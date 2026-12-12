@@ -5748,6 +5748,38 @@
         "c-mcp-protocol"
       ],
       "node": "agents-loop"
+    },
+    {
+      "id": "c-linear-attention",
+      "t": "Linear Attention",
+      "he": "קשב לינארי",
+      "d": "גרסה של attention שמחליפה softmax במפת תכונות כדי לאפשר צורת RNN עם מצב בגודל קבוע O(d²)",
+      "rel": [
+        "c-kv-cache",
+        "c-feature-map-attn"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-feature-map-attn",
+      "t": "Feature Map (attention)",
+      "he": "מפת תכונות",
+      "d": "פונקציה φ(x) שמקרבת exp(q·k/√d) ≈ φ(q)ᵀφ(k), מאפשרת פירוק ה-attention לצורה רקורנטית",
+      "rel": [
+        "c-linear-attention"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-linear-attn-state",
+      "t": "Linear Attention State",
+      "he": "מצב קשב לינארי",
+      "d": "מטריצה S_t=Σφ(k_i)v_i^T בגודל r×d, מצטברת outer products של כל הטוקנים שעברו",
+      "rel": [
+        "c-linear-attention",
+        "c-kv-cache"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

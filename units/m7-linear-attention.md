@@ -137,3 +137,5 @@ y_3 = [3.6/12,\;\;6.6/12] = [0.3,\;\;0.55]
 ## חיבור
 
 יחידה זו חלק מבלוק M7 (Efficient Attention). הבסיס שעברת: MHA/MQA/GQA (m7-mha-mqa-gqa), Sliding Window (m7-sliding-window-attn), KV Cache (m7-kv-cache). מה שפותח הלאה: Delta Rule (m7-delta-rule) מוסיף decay על \(S_t\) כדי לשכוח מידע ישן, ו-Gated DeltaNet (m7-gated-deltanet) מוסיף gating מלא. ה-Mamba SSM (m7-ssm-mamba) הוא גישה משלימה שמגיע מכיוון state space models.
+
+<!-- audited -->

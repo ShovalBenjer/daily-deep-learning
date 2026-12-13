@@ -183,3 +183,5 @@ for step in range(10):
 ```concepts
 {"items":[{"id":"delta-rule","t":"Delta Rule","he":"כלל הדלתא","d":"כלל עדכון משקל Δw=η·(y*-ŷ)·x, שקול ל-gradient descent על MSE עבור נוירון ליניארי.","rel":["error-signal","learning-rate","gradient-descent"]},{"id":"error-signal","t":"Error Signal","he":"אות שגיאה","d":"δ=y*-ŷ, ההפרש בין יעד לפלט, המניע את עדכון המשקל בכלל הדלתא.","rel":["delta-rule"]},{"id":"widrow-hoff","t":"Widrow-Hoff Rule","he":"כלל Widrow-Hoff","d":"שם מקורי לכלל הדלתא, מאת Bernard Widrow ו-Ted Hoff (1960).","rel":["delta-rule","perceptron-learning"]}]}
 ```
+
+<!-- audited -->

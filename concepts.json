@@ -9183,6 +9183,81 @@
         "golden-dataset"
       ],
       "node": "agents-loop"
+    },
+    {
+      "id": "c-bias-ml",
+      "t": "Bias (ML model)",
+      "he": "הטיה של מודל",
+      "d": "ההפרש בין ממוצע תחזיות המודל על פני datasetים שונים לבין הערך האמיתי. מודל עם high bias הוא פשוט מדי - underfitting.",
+      "rel": [
+        "c-bias-variance-tradeoff",
+        "c-underfitting"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-variance-ml",
+      "t": "Variance (ML model)",
+      "he": "שונות מודל",
+      "d": "כמה תחזיות המודל קופצות בין datasetים שונים. מודל עם high variance רגיש לנתוני האימון - overfitting.",
+      "rel": [
+        "c-bias-variance-tradeoff",
+        "c-overfitting"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-bias-variance-tradeoff",
+      "t": "Bias-Variance Tradeoff",
+      "he": "סחר-כך הטיה-שונות",
+      "d": "הורדת bias (מודל מורכב יותר) מעלה variance ולהיפך. Expected error = Bias² + Variance + Irreducible Noise.",
+      "rel": [
+        "c-bias-ml",
+        "c-variance-ml",
+        "c-irreducible-noise"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-underfitting",
+      "t": "Underfitting",
+      "he": "חסר-התאמה",
+      "d": "מודל פשוט מדי שאינו מצליח לתאר את הקשר האמיתי בנתונים. Train error ו-test error גבוהים ודומים.",
+      "rel": [
+        "c-bias-ml"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-overfitting",
+      "t": "Overfitting",
+      "he": "התאמת יתר",
+      "d": "מודל שמשינן את נתוני האימון. Train error נמוך מאוד, test error גבוה. פרש גדול = variance גבוה.",
+      "rel": [
+        "c-variance-ml"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-irreducible-noise",
+      "t": "Irreducible Noise",
+      "he": "רעש בלתי נמנע",
+      "d": "σ² - שונות y סביב f(x) שמקורה בעולם ולא במודל. לא ניתן להוריד אותו עם שום מודל.",
+      "rel": [
+        "c-bias-variance-tradeoff"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-double-descent",
+      "t": "Double Descent",
+      "he": "ירידה כפולה",
+      "d": "תופעה ברשתות עצביות גדולות: שגיאת test יורדת, עולה (overfitting קלאסי), ואז יורדת שוב מעבר לנקודת האינטרפולציה. מנגנד את ה-tradeoff הקלאסי.",
+      "rel": [
+        "c-bias-variance-tradeoff",
+        "c-overfitting"
+      ],
+      "node": "prob-stats"
     }
   ],
   "c-verification": {

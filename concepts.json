@@ -9258,6 +9258,40 @@
         "c-overfitting"
       ],
       "node": "prob-stats"
+    },
+    {
+      "id": "c-linear-attention",
+      "t": "Linear Attention",
+      "he": "קשב לינארי",
+      "d": "attention שמחליפה softmax במפת תכונות כדי לאפשר מצב רקורנטי בגודל קבוע O(d²)",
+      "rel": [
+        "c-kv-cache",
+        "c-gated-deltanet",
+        "c-delta-rule-attn"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-delta-rule-attn",
+      "t": "Delta Rule (attention)",
+      "he": "חוק הדלטא",
+      "d": "עדכון מטריצת מצב שמוחק קודם את הניבוי הנוכחי ואז כותב את היעד: S += φ(k)(v - Sφ(k))^T",
+      "rel": [
+        "c-linear-attention",
+        "c-gated-deltanet"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-gated-deltanet",
+      "t": "Gated DeltaNet",
+      "he": "Gated DeltaNet",
+      "d": "מודל linear attention עם חוק דלטא ושער נשייה data-dependent, O(1) לטוקן ב-inference",
+      "rel": [
+        "c-linear-attention",
+        "c-delta-rule-attn"
+      ],
+      "node": "llm-core"
     }
   ],
   "c-verification": {

@@ -5851,6 +5851,40 @@
         "c-calibration"
       ],
       "node": "prob-stats"
+    },
+    {
+      "id": "c-orchestration",
+      "t": "Orchestration",
+      "he": "תזמור",
+      "d": "קואורדינציה של כלים ו-subagents להשגת מטרה רב-שלבית: routing, sequencing, checkpoint ו-aggregation",
+      "rel": [
+        "c-agent-loop",
+        "c-task-routing",
+        "c-checkpoint"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-task-routing",
+      "t": "Task Routing",
+      "he": "ניתוב משימה",
+      "d": "החלטה איזה כלי או sub-agent מטפל בתת-משימה; מתקבלת ע\"י LLM או בלוגיקה דטרמיניסטית בקוד",
+      "rel": [
+        "c-orchestration",
+        "c-agent-architecture"
+      ],
+      "node": "agents-loop"
+    },
+    {
+      "id": "c-checkpoint",
+      "t": "Checkpoint",
+      "he": "נקודת שמירה",
+      "d": "שמירת ה-state לאחר כל שלב בתהליך רב-שלבי; מאפשרת המשך מהנקודה האחרונה בלי להתחיל מחדש",
+      "rel": [
+        "c-orchestration",
+        "c-agent-loop"
+      ],
+      "node": "agents-loop"
     }
   ],
   "items": [

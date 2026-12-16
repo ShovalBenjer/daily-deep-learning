@@ -5810,6 +5810,47 @@
         "delta-rule"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-calibration",
+      "t": "Calibration",
+      "he": "כיול מודל",
+      "d": "התאמה בין ביטחון מוצהר של מודל לשכיחות ממשית. מודל שאומר p=0.7 אמור לצדוק ב-70% מהמקרים.",
+      "rel": [
+        "c-brier-score",
+        "c-reliability-diagram"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-brier-score",
+      "t": "Brier Score",
+      "he": "ציון Brier",
+      "d": "שגיאה ריבועית ממוצעת של הסתברויות: BS = mean((p_i - y_i)²). טווח 0-1, נמוך יותר - טוב יותר. baseline naive הוא 0.25.",
+      "rel": [
+        "c-calibration"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-reliability-diagram",
+      "t": "Reliability Diagram",
+      "he": "עקומת כיול",
+      "d": "גרף: ביטחון חזוי בX, שכיחות ממשית בY. מודל מכויל מופיע על אלכסון y=x.",
+      "rel": [
+        "c-calibration"
+      ],
+      "node": "prob-stats"
+    },
+    {
+      "id": "c-platt-scaling",
+      "t": "Platt Scaling",
+      "he": "כיול Platt",
+      "d": "post-hoc calibration: regression לוגיסטית על outputs גולמיים של מודל מאומן. מכייל SVM וגרדיאנט בוסטינג.",
+      "rel": [
+        "c-calibration"
+      ],
+      "node": "prob-stats"
     }
   ],
   "items": [

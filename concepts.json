@@ -5885,6 +5885,51 @@
         "c-agent-loop"
       ],
       "node": "agents-loop"
+    },
+    {
+      "id": "la-rank",
+      "t": "Rank",
+      "he": "דרגה",
+      "d": "ממד מרחב העמודות של מטריצה; מספר העמודות הבלתי-תלויות לינארית המקסימלי",
+      "rel": [
+        "la-col-space",
+        "la-linear-independence",
+        "la-rank-nullity"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-col-space",
+      "t": "Column Space",
+      "he": "מרחב העמודות",
+      "d": "קבוצת כל הוקטורים הניתנים לכתיבה כ-Ax עבור כלשהו x; מרחב ה-Im של המיפוי הלינארי",
+      "rel": [
+        "la-rank",
+        "la-null-space"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-null-space",
+      "t": "Null Space",
+      "he": "מרחב האפס",
+      "d": "קבוצת הוקטורים x עבורם Ax=0; ממדו משלים את הדרגה על-פי משפט הדרגה-אפסיות",
+      "rel": [
+        "la-col-space",
+        "la-rank-nullity"
+      ],
+      "node": "math-la"
+    },
+    {
+      "id": "la-rank-nullity",
+      "t": "Rank-Nullity Theorem",
+      "he": "משפט הדרגה-אפסיות",
+      "d": "rank(A) + nullity(A) = n; מחלק את מרחב הקלט לחלק שנשמר ולחלק שמתקפל לאפס",
+      "rel": [
+        "la-rank",
+        "la-null-space"
+      ],
+      "node": "math-la"
     }
   ],
   "items": [

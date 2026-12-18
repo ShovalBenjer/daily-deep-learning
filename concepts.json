@@ -5930,6 +5930,61 @@
         "la-null-space"
       ],
       "node": "math-la"
+    },
+    {
+      "id": "c-ssm",
+      "t": "State Space Model",
+      "he": "מודל מרחב מצבים",
+      "d": "רקורסיה h_t = A h_{t-1} + B x_t עם פלט y_t = C h_t, מצב בגודל קבוע שלא תלוי באורך הקשר",
+      "rel": [
+        "c-kv-cache",
+        "c-selective-scan"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-zoh-discretization",
+      "t": "ZOH discretization",
+      "he": "דיסקרטיזציה ZOH",
+      "d": "הופכת SSM רציף לבדיד דרך step size: A-bar = exp(delta A), ו-delta גדול פירושו לשכוח יותר ולכתוב יותר",
+      "rel": [
+        "c-ssm",
+        "c-selective-scan"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-selective-scan",
+      "t": "Selective scan",
+      "he": "סריקה סלקטיבית",
+      "d": "SSM שבו delta, B ו-C מחושבים מהטוקן הנוכחי, ולכן המודל בוחר מה לזכור ומה לשכוח; מחייב parallel scan ולא convolution",
+      "rel": [
+        "c-ssm",
+        "c-parallel-scan",
+        "c-linear-attention"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-parallel-scan",
+      "t": "Parallel scan",
+      "he": "סריקה מקבילית",
+      "d": "חישוב רקורסיה לינארית ב-O(log T) שלבים בזכות הרכבה אסוציאטיבית של צעדים (a, b)",
+      "rel": [
+        "c-selective-scan"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-mamba2-ssd",
+      "t": "Mamba-2 SSD",
+      "he": "דואליות מרחב מצבים",
+      "d": "SSM עם decay סקלרי לכל ראש שווה ל-linear attention עם מסכת דעיכה, ולכן מחושב כ-matmul על chunks",
+      "rel": [
+        "c-ssm",
+        "c-linear-attention"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

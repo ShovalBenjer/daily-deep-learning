@@ -5985,6 +5985,59 @@
         "c-linear-attention"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-moe",
+      "t": "Mixture of Experts",
+      "he": "תערובת מומחים",
+      "d": "שכבה שמחליפה FFN יחיד בהרבה FFN מקבילים (experts), כשכל טוקן מופעל רק על k מהם",
+      "rel": [
+        "c-moe-router",
+        "c-active-vs-total-params"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-moe-router",
+      "t": "Router",
+      "he": "נתב",
+      "d": "שכבה לינארית שמחשבת ציון לכל expert, ואחרי softmax ו-top-k מחליטה לאיזה experts הטוקן נשלח ובאיזה משקל",
+      "rel": [
+        "c-moe",
+        "c-top-k-routing"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-top-k-routing",
+      "t": "Top-k routing",
+      "he": "ניתוב top-k",
+      "d": "בחירת k ה-experts עם ההסתברות הגבוהה, ונרמול מחדש של המשקלים שלהם כך שיסתכמו ל-1",
+      "rel": [
+        "c-moe-router"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-active-vs-total-params",
+      "t": "Active versus total parameters",
+      "he": "פרמטרים פעילים מול כוללים",
+      "d": "פעילים הם אלה שנוגעים בטוקן אחד וקובעים FLOPs; כוללים הם כל מה שצריך להיות בזיכרון",
+      "rel": [
+        "c-moe",
+        "c-kv-cache"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-shared-expert",
+      "t": "Shared expert",
+      "he": "מומחה משותף",
+      "d": "expert שרץ על כל טוקן ללא ניתוב, לצד המנותבים, כדי לספוג ידע כללי",
+      "rel": [
+        "c-moe"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Yeses, One No, Then Silence</title>
+<style>
+body{margin:0;background:#0b0911;color:#e7dcc2;font-family:Rubik,"Segoe UI",system-ui,sans-serif;line-height:1.8;font-size:17.5px}
+.w{max-width:720px;margin:0 auto;padding:80px 24px 110px}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;text-shadow:0 1px 0 rgba(0,0,0,.55),0 -1px 0 rgba(232,201,136,.22)}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.05;margin:0 0 14px}
+h2{font-size:clamp(24px,3.4vw,31px);margin:44px 0 14px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#948a75;letter-spacing:.06em;text-transform:uppercase}
+a{color:#e8c988} code{font-family:"IBM Plex Mono",monospace;font-size:.88em;color:#e8c988}
+.def{margin:22px 0;padding:14px 18px;background:#191622;border-left:3px solid #c9a86a;border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-top:1px solid #332e44;padding:8px 10px;text-align:left}
+</style>
+<div class="w">
+<p class="meta">Case ledger, draft for approval, 20 December 2026</p>
+<h1>Three Yeses, One No, Then Silence</h1>
+
+<h2>The story, in plain language</h2>
+<p>Three reviewers read the same code change and said yes. Their stated confidences were 1.0, 0.95, and 0.95, measured values recorded in the review ledger, not estimates added later. A fourth reviewer, from a different model family than the other three, said no at 0.85 confidence. The merge stopped.</p>
+<p>The code under review was a guard for benchmark scores. Benchmarks here mean tests that grade AI systems. The guard removes duplicate events before scores are averaged, because a retried delivery should not count the same result twice. Think of a ballot box: if the same ballot is photocopied and dropped in again, the count should not move.</p>
+<div class="def"><p><b>Plain-words definitions.</b> A merge is accepting a code change into the main version. A judge is a model asked to verify a claim about the change. A different model family means a model built by a different maker, so its blind spots are less likely to match the first reviewers. An abstention is a judge saying it cannot decide, which is different from saying yes.</p></div>
+<p>The no was specific. The new code quietly assumed every score sits between 0 and 1. Nothing in the task required that. A benchmark scored out of 100, or on any other declared scale, would be rejected by a guard that was only supposed to remove duplicates. Three yeses had walked past a hidden assumption. The fourth reviewer caught it, and the fix accepted finite scores on a declared scale while keeping true rates between 0 and 1.</p>
+<p>Then came the harder part. On the fixed version, all three reviewers said yes again, the automated tests passed, and a substitute judge confirmed at 0.7 confidence. But the official judge could not be reached: both of its connections failed. The system recorded an abstention and kept the merge blocked. Silence was not converted into a pass, and a substitute yes did not erase the missing official verdict.</p>
+<p>That is the mechanism worth keeping. A majority of models agreeing is weak evidence when they share blind spots. One independent no, tied to a concrete defect, outweighed three confident yeses. And when the independent check went dark, the answer stayed "not yet", not "probably fine".</p>
+
+<h2>Appendix, the reasoning split</h2>
+<h2>(a) The claim</h2>
+<p>On pull request <a href="https://github.com/Zion-sewers/arena/pull/201">arena #201</a>, implementing <a href="https://github.com/Zion-sewers/arena/issues/85">issue #85</a>, the review gate blocked a merge after three CONFIRMED critiques because a disclosed substitute judge from a fourth model family returned REFUTED, and it kept blocking after the fix because the official judge abstained on transport failure.</p>
+<h2>(b) The evidence</h2>
+<table>
+<tr><th>Role</th><th>Model</th><th>Verdict</th><th>Confidence (measured, ledgered)</th></tr>
+<tr><td>Architecture critique</td><td>models/gemini-3.5-flash-lite</td><td>CONFIRMED</td><td>1.0</td></tr>
+<tr><td>Product critique</td><td>poolside/laguna-xs-2.1</td><td>CONFIRMED</td><td>0.95</td></tr>
+<tr><td>Isolated review</td><td>glm-4.5-flash</td><td>CONFIRMED</td><td>0.95</td></tr>
+<tr><td>Substitute judge, via Groq</td><td>openai/gpt-oss-120b</td><td>REFUTED</td><td>0.85</td></tr>
+</table>
+<p>Head under judgment: <code>d0eaa1e4bfe36dfa44aa6f6739e9fd4c7af14f53</code> (<a href="https://github.com/Zion-sewers/arena/commit/d0eaa1e4bfe36dfa44aa6f6739e9fd4c7af14f53">commit</a>). Gate verdict with the blocking finding: <a href="https://github.com/Zion-sewers/arena/pull/201#issuecomment-7880781841">comment 7880781841</a>. Fix-forward head: <code>ca4c7e24f760f7e47d6a1b0cf541ecd52fd82634</code> (<a href="https://github.com/Zion-sewers/arena/commit/ca4c7e24f760f7e47d6a1b0cf541ecd52fd82634">commit</a>), described in <a href="https://github.com/Zion-sewers/arena/pull/201#issuecomment-7882132672">comment 7882132672</a>.</p>
+<h2>(c) The decision trace, by phase</h2>
+<p><b>Phase 1, critiques.</b> Three isolated critiques confirmed the change on head <code>d0eaa1e4</code>. Their recorded dissent, the mandatory strongest objection each reviewer must state, is in <a href="https://github.com/Zion-sewers/arena/pull/201#issuecomment-7881011319">comment 7881011319</a>: the stage declaration can be honest while aggregation happens elsewhere, and the stream boundary is a Python convention, not a proof.</p>
+<p><b>Phase 2, independent judge.</b> The official judge transports failed first and were ledgered as ABSTAINED. A disclosed substitute from a fourth family then judged the intent plus the core module and returned REFUTED at 0.85: scores were restricted to [0, 1] with no such contract in the issue. Merge blocked.</p>
+<p><b>Phase 3, fix and recheck.</b> The fix accepted finite scores on a declared scale. On head <code>ca4c7e24</code> the three critiques confirmed again at 1.0, 0.95, and 1.0, automated checks passed, and a substitute judge confirmed at 0.7. The official judge still abstained because both transports failed, so the gate stayed ABSTAINED and the merge stayed blocked: <a href="https://github.com/Zion-sewers/arena/pull/201#issuecomment-7882123698">comment 7882123698</a>.</p>
+<h2>(d) What would falsify this claim</h2>
+<p>Three observations would break it. First, a score outside [0, 1] on a declared scale being accepted by the original head <code>d0eaa1e4</code>, which would show the refuted finding was wrong. Second, the pull request merging while the gate label read abstained, which would show silence does convert to a pass. Third, ledger entries showing the substitute judge shared a model family with one of the three critiques, which would remove the independence the claim rests on. As of drafting, the pull request is still open and unmerged.</p>
+
+<hr style="border:0;border-top:1px solid #332e44;margin:44px 0 0">
+<div id="newsletter" style="padding:28px 0 8px">
+  <h2 style="font-family:'Frank Ruhl Libre',Georgia,serif;font-size:22px;margin:0 0 6px">New posts by email</h2>
+  <p style="color:#948a75;margin:6px 0 0;font-size:15.5px">One post a week. The work, the evidence, and the reasoning split. No spam, unsubscribe anytime.</p>
+  <form id="nl-form" style="margin-top:14px;display:flex;gap:8px">
+    <input id="nl-email" type="email" required placeholder="you@example.com"
+      style="flex:1;min-width:0;padding:10px 12px;background:#151222;border:1px solid #332e44;color:#e7dcc2;border-radius:6px;font-size:15px;font-family:inherit">
+    <button type="submit"
+      style="padding:10px 18px;background:#e8c988;color:#231d13;border:0;border-radius:6px;font-size:15px;cursor:pointer;font-family:inherit">Subscribe</button>
+  </form>
+  <p id="nl-msg" class="meta" style="margin:10px 0 0"></p>
+</div>
+</div>
+<script>
+/* NEWSLETTER CONFIG, paste the subscribe endpoint (Buttondown/Beehiiv) as NEWSLETTER_ENDPOINT
+   when the account is ready. Until then the form shows a "coming soon" note.
+   The slot is the future monetization path: keep it on every writing page. */
+const NEWSLETTER_ENDPOINT = "";
+document.getElementById('nl-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('nl-msg');
+  const email = document.getElementById('nl-email').value.trim();
+  if (!NEWSLETTER_ENDPOINT) { msg.textContent = "Subscribe opens soon, email me and I'll add you manually."; return; }
+  try {
+    const r = await fetch(NEWSLETTER_ENDPOINT, {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify({email})});
+    msg.textContent = r.ok ? "You're in. First post lands Sunday." : "Something broke, try again or email me directly.";
+  } catch { msg.textContent = "Something broke, try again or email me directly."; }
+});
+</script>
+<!-- ANALYTICS HOOK: enable Cloudflare Web Analytics on the daily-deep-learning Pages project
+     (dashboard toggle, no code change). Per-post public view counters: next step, needs Worker+KV. -->
+</body>

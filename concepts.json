@@ -6038,6 +6038,50 @@
         "c-moe"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-routing-collapse",
+      "t": "Routing collapse",
+      "he": "קריסת ניתוב",
+      "d": "מצב שבו הנתב שולח את רוב הטוקנים לקבוצה קטנה של experts, והשאר לא לומדים כי כמעט אינם מקבלים גרדיאנט",
+      "rel": [
+        "c-moe-router",
+        "c-moe"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-moe-aux-loss",
+      "t": "Load-balancing auxiliary loss",
+      "he": "הפסד עזר לאיזון עומסים",
+      "d": "איבר הפסד של E כפול סכום המכפלות f_i כפול P_i, שערכו 1 כשהעומס אחיד וגדל ככל שהניתוב מתרכז",
+      "rel": [
+        "c-routing-collapse",
+        "c-moe-router"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-moe-capacity-factor",
+      "t": "Capacity factor",
+      "he": "מקדם קיבולת",
+      "d": "הכפלה של החלק ההוגן T חלקי E שקובעת כמה טוקנים expert יכול לקבל, כשהעודף נזרק",
+      "rel": [
+        "c-moe",
+        "c-routing-collapse"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-moe-bias-balancing",
+      "t": "Aux-loss-free bias balancing",
+      "he": "איזון בהטיה דינמית",
+      "d": "הטיה לכל expert שמשפיעה רק על בחירת top-k ומתעדכנת לפי העומס בצעד הקודם, בלי איבר הפסד נוסף",
+      "rel": [
+        "c-moe-aux-loss",
+        "c-top-k-routing"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

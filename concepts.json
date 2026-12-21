@@ -6082,6 +6082,38 @@
         "c-top-k-routing"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-kda",
+      "t": "Kimi Delta Attention (KDA)",
+      "he": "קשב דלתא של Kimi",
+      "d": "וריאנט של Gated DeltaNet עם שער דעיכה וקטורי לכל ערוץ מפתח: S = (I - beta k k^T) Diag(alpha) S + beta k v^T",
+      "rel": [
+        "c-channel-wise-gate"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-channel-wise-gate",
+      "t": "Channel-wise decay gate",
+      "he": "שער דעיכה לכל ערוץ",
+      "d": "וקטור alpha בגודל d_k שמכפיל כל שורה של מצב ה-attention בגורם דעיכה משלה, לעומת שער סקלרי יחיד",
+      "rel": [
+        "c-kda"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-kimi-linear",
+      "t": "Kimi Linear hybrid",
+      "he": "Kimi Linear היברידי",
+      "d": "ארכיטקטורה של שלוש שכבות KDA על כל שכבת MLA אחת, שחותכת KV cache תוך שמירה על יכולת שליפה מדויקת",
+      "rel": [
+        "c-kda",
+        "c-kv-cache",
+        "c-linear-attention"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

@@ -6404,9 +6404,9 @@
    "estMin": 12,
    "depthEstMin": 45,
    "body": {
-    "status": "pending",
-    "generated": null,
-    "hash": null
+    "status": "fresh",
+    "generated": "2026-12-22T03:12:31Z",
+    "hash": "3510e409484a417c"
    }
   },
   {

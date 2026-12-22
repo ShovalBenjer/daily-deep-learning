@@ -6114,6 +6114,30 @@
         "c-linear-attention"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-hybrid-attention",
+      "t": "Hybrid attention layout",
+      "he": "פריסת קשב היברידית",
+      "d": "מודל שמשלב שכבות קשב מלא עם שכבות ליניאריות או חלון נע, מתואר ביחס ובמיקום, וקובע את גודל ה-KV cache לפי מספר השכבות המלאות",
+      "rel": [
+        "c-kv-cache",
+        "c-linear-attention",
+        "c-kimi-linear",
+        "c-layer-ratio"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-layer-ratio",
+      "t": "Linear-to-full layer ratio",
+      "he": "יחס שכבות ליניאריות למלאות",
+      "d": "כמה שכבות ליניאריות יושבות על כל שכבה מלאה (למשל 3:1 או 7:1), החלטה אמפירית שמחליפה זיכרון ביכולת שליפה מדויקת",
+      "rel": [
+        "c-hybrid-attention",
+        "c-kv-cache"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

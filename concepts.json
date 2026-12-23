@@ -6138,6 +6138,40 @@
         "c-kv-cache"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-long-context",
+      "t": "Long context",
+      "he": "הקשר ארוך",
+      "d": "הקשר של מאות אלפי טוקנים עד מיליון, שבו נשברים שלושה דברים: זיכרון ה-cache, עלות ה-prefill וחדות השליפה",
+      "rel": [
+        "c-kv-cache",
+        "c-hybrid-attention",
+        "c-effective-context",
+        "c-softmax-dilution"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-effective-context",
+      "t": "Effective context",
+      "he": "הקשר אפקטיבי",
+      "d": "האורך שבו המודל עדיין מבצע משימה נכון, בדרך כלל קצר מ-context window המפורסם ונמדד לפי משימה",
+      "rel": [
+        "c-long-context"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-softmax-dilution",
+      "t": "Softmax dilution",
+      "he": "דילול softmax",
+      "d": "משקל attention הוא התפלגות שסכומה 1, ולכן עם יותר טוקנים משקל המחט יורד אלא אם הפער ב-score גדל כמו ln n",
+      "rel": [
+        "c-long-context",
+        "c-kv-cache"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

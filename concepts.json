@@ -6172,6 +6172,51 @@
         "c-kv-cache"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-quantization",
+      "t": "Quantization",
+      "he": "קוונטיזציה",
+      "d": "מיפוי משקלים (או activations) בדיוק גבוה למספרים שלמים קטנים עם scale, כדי לחסוך זיכרון ו-bandwidth תמורת שגיאת עיגול",
+      "rel": [
+        "c-kv-cache",
+        "c-memory-bandwidth-bound",
+        "c-ptq",
+        "c-qat"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-ptq",
+      "t": "PTQ",
+      "he": "קוונטיזציה אחרי אימון",
+      "d": "קוונטיזציה של מודל מאומן בלי אימון מחדש, עם עיגול פשוט או כיול על מעט דוגמאות (GPTQ, AWQ)",
+      "rel": [
+        "c-quantization",
+        "c-qat"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-qat",
+      "t": "QAT",
+      "he": "אימון מודע לקוונטיזציה",
+      "d": "אימון שבו ה-forward כולל עיגול (fake-quant) והגרדיאנט עובר דרך STE, כך שהמודל לומד משקלים שמחזיקים מעמד אחרי קוונטיזציה",
+      "rel": [
+        "c-quantization",
+        "c-ptq"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-absmax-scale",
+      "t": "Absmax scale",
+      "he": "מקדם קנה מידה לפי הערך המקסימלי",
+      "d": "s שווה לערך המוחלט הגדול בקבוצה חלקי 127 (int8); חריג אחד מנפח את s ופוגע בדיוק של כל השאר",
+      "rel": [
+        "c-quantization"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

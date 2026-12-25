@@ -6217,6 +6217,49 @@
         "c-quantization"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-speculative-decoding",
+      "t": "Speculative decoding",
+      "he": "פענוח ספקולטיבי",
+      "d": "מודל טיוטה זול מייצר k טוקנים והמודל הגדול בודק את כולם במעבר אחד, בלי לשנות את התפלגות הפלט",
+      "rel": [
+        "c-kv-cache",
+        "c-memory-bandwidth-bound"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-acceptance-rate",
+      "t": "Acceptance rate",
+      "he": "שיעור קבלה",
+      "d": "ההסתברות שטוקן טיוטה מתקבל; מספר הטוקנים הצפוי למעבר הוא (1 - a^(k+1))/(1 - a)",
+      "rel": [
+        "c-speculative-decoding"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-prefix-caching",
+      "t": "Prefix caching",
+      "he": "שמירת קידומת",
+      "d": "שימוש חוזר ב-KV cache של קידומת משותפת בין בקשות, בתנאי שההתאמה מתחילה מהטוקן הראשון",
+      "rel": [
+        "c-kv-cache",
+        "c-prefill-decode"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-pd-disaggregation",
+      "t": "Prefill/decode disaggregation",
+      "he": "הפרדת prefill מ-decode",
+      "d": "הרצת prefill ו-decode על קבוצות GPU נפרדות והעברת ה-KV cache ביניהן ברשת",
+      "rel": [
+        "c-prefill-decode",
+        "c-kv-cache"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

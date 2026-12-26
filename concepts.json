@@ -6260,6 +6260,49 @@
         "c-kv-cache"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-bits-per-weight",
+      "t": "Bits per weight",
+      "he": "ביטים למשקל",
+      "d": "העלות האמיתית של משקל מקוונטט כולל חלקו בסולמות: bpw = b + m/n",
+      "rel": [
+        "c-quantization"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-gguf",
+      "t": "GGUF",
+      "he": "פורמט קובץ של llama.cpp",
+      "d": "קובץ אחד עם טנזורים ומטא-דאטה, כל טנזור בסוג קוונטיזציה משלו (Q8_0, Q4_0, Q4_K_M)",
+      "rel": [
+        "c-quantization",
+        "c-bits-per-weight"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-gptq-awq",
+      "t": "GPTQ and AWQ",
+      "he": "שיטות קוונטיזציה",
+      "d": "אלגוריתמים לבחירת הערכים השלמים: GPTQ מתקן שגיאה בעזרת קירוב להסיאן, AWQ מגדיל את הערוצים החשובים לפי ה-activations",
+      "rel": [
+        "c-ptq",
+        "c-quantization"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-mxfp4",
+      "t": "MXFP4",
+      "he": "מיקרו-סקיילינג בארבעה ביטים",
+      "d": "בלוק של 32 ערכי FP4 (E2M1) עם סולם E8M0 משותף שהוא חזקה של 2, כ-4.25 ביטים למשקל",
+      "rel": [
+        "c-quantization",
+        "c-bits-per-weight"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

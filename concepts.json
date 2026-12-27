@@ -6303,6 +6303,39 @@
         "c-bits-per-weight"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "c-continuous-batching",
+      "t": "Continuous batching",
+      "he": "אצווה רציפה",
+      "d": "תזמון ברמת צעד: אחרי כל צעד decode מפנים בקשות שסיימו ומכניסים חדשות מהתור, כך שחריצים לא עומדים ריקים",
+      "rel": [
+        "c-prefill-decode",
+        "c-memory-bandwidth-bound"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-paged-attention",
+      "t": "PagedAttention",
+      "he": "קשב מחולק לבלוקים",
+      "d": "KV cache נשמר בבלוקים בגודל קבוע שאינם חייבים להיות סמוכים, עם טבלת בלוקים לכל בקשה, כמו paging במערכות הפעלה",
+      "rel": [
+        "c-kv-cache",
+        "c-kv-fragmentation"
+      ],
+      "node": "llm-core"
+    },
+    {
+      "id": "c-kv-fragmentation",
+      "t": "KV cache fragmentation",
+      "he": "פיצול זיכרון של KV cache",
+      "d": "זיכרון שחסום ולא בשימוש: פנימי (הקצאה לפי אורך מקסימלי) וחיצוני (חורים בין הקצאות)",
+      "rel": [
+        "c-kv-cache",
+        "c-paged-attention"
+      ],
+      "node": "llm-core"
     }
   ],
   "items": [

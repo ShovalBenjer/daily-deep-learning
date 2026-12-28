@@ -6336,6 +6336,48 @@
         "c-paged-attention"
       ],
       "node": "llm-core"
+    },
+    {
+      "id": "frame-budget",
+      "t": "Frame budget",
+      "he": "תקציב פריים",
+      "d": "הזמן שיש לייצר פריים אחד לפני VSync, 1000 חלקי קצב הרענון",
+      "rel": [
+        "vsync",
+        "dropped-frame"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "vsync",
+      "t": "VSync",
+      "he": "סנכרון אנכי",
+      "d": "האות שבו המסך מוכן לקבל פריים חדש",
+      "rel": [
+        "frame-budget"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "dropped-frame",
+      "t": "Dropped frame",
+      "he": "פריים שנפל",
+      "d": "פריים שלא היה מוכן בזמן, והמשתמש רואה קפיצה",
+      "rel": [
+        "frame-budget",
+        "long-task"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "long-task",
+      "t": "Long task",
+      "he": "משימה ארוכה",
+      "d": "משימה ב-main thread שרצה יותר מ-50ms",
+      "rel": [
+        "dropped-frame"
+      ],
+      "node": "aiux"
     }
   ],
   "items": [

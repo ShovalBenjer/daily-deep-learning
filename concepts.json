@@ -6378,6 +6378,49 @@
         "dropped-frame"
       ],
       "node": "aiux"
+    },
+    {
+      "id": "retained-dom",
+      "t": "Retained mode (DOM)",
+      "he": "מצב שמור",
+      "d": "הדפדפן שומר עץ של הסצנה ואת מבקשת רק שינויים, נוח אך עלות ה-layout גדלה עם גודל העץ",
+      "rel": [
+        "layout-reflow",
+        "virtualization"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "layout-reflow",
+      "t": "Layout (reflow)",
+      "he": "פריסה",
+      "d": "חישוב גודל ומיקום של הצמתים, ושינוי בצומת אחד יכול להזיז את כל העמוד",
+      "rel": [
+        "retained-dom",
+        "layout-thrashing",
+        "frame-budget"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "layout-thrashing",
+      "t": "Layout thrashing",
+      "he": "שיטפון layout",
+      "d": "חילוף בין כתיבת style לקריאת מידות שכופה layout מלא בכל איטרציה",
+      "rel": [
+        "layout-reflow"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "virtualization",
+      "t": "Virtualization",
+      "he": "וירטואליזציה של רשימה",
+      "d": "רינדור רק של השורות הנראות על המסך כדי לשמור את ה-DOM קטן",
+      "rel": [
+        "retained-dom"
+      ],
+      "node": "aiux"
     }
   ],
   "items": [

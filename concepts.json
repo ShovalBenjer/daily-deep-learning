@@ -6421,6 +6421,50 @@
         "retained-dom"
       ],
       "node": "aiux"
+    },
+    {
+      "id": "immediate-mode",
+      "t": "Immediate mode",
+      "he": "מצב מיידי",
+      "d": "האפליקציה מחזיקה את ה-state ומציירת הכל מחדש בכל פריים, בלי תיאור סצנה שנשמר במערכת",
+      "rel": [
+        "retained-dom",
+        "game-loop",
+        "frame-budget"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "game-loop",
+      "t": "Game loop",
+      "he": "לולאת פריימים",
+      "d": "לולאה שבכל פריים מעדכנת state לפי dt ואז מציירת, בדפדפן עם requestAnimationFrame",
+      "rel": [
+        "immediate-mode",
+        "frame-budget"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "canvas-2d",
+      "t": "Canvas 2D",
+      "he": "בד ציור",
+      "d": "אלמנט של מערך פיקסלים בלי צמתים, הדפדפן לא יודע אילו צורות צוירו עליו",
+      "rel": [
+        "immediate-mode"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "culling",
+      "t": "Culling",
+      "he": "דילוג על מה שלא נראה",
+      "d": "לא מציירים אובייקטים שמחוץ לחלון, כדי לחסוך תקציב פריים",
+      "rel": [
+        "immediate-mode",
+        "frame-budget"
+      ],
+      "node": "aiux"
     }
   ],
   "items": [

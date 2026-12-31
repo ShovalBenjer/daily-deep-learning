@@ -6465,6 +6465,57 @@
         "frame-budget"
       ],
       "node": "aiux"
+    },
+    {
+      "id": "text-shaping",
+      "t": "Text shaping",
+      "he": "עיצוב רצף טקסט",
+      "d": "הפיכת code points ל-glyphs ממוקמים, כולל ligatures ובחירת צורה לפי הקשר",
+      "rel": [
+        "kerning",
+        "font-fallback"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "kerning",
+      "t": "Kerning",
+      "he": "ריווח זוגות",
+      "d": "תיקון רוחב בין שני glyphs ספציפיים, בדרך כלל שלילי",
+      "rel": [
+        "text-shaping"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "font-fallback",
+      "t": "Font fallback",
+      "he": "גיבוי גופן",
+      "d": "מעבר לגופן הבא ברשימה כשחסר glyph, אחרת מופיע tofu",
+      "rel": [
+        "text-shaping"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "bidi",
+      "t": "Bidi",
+      "he": "דו-כיווניות",
+      "d": "אלגוריתם שמסדר חזותית טקסט מעורב של כיוונים שונים באותה שורה",
+      "rel": [
+        "text-shaping"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "glyph-atlas",
+      "t": "Glyph atlas",
+      "he": "אטלס צורות אות",
+      "d": "טקסטורה אחת שמכילה את ה-glyphs הנחוצים, ומציירים ממנה ריבוע לכל glyph ב-GPU",
+      "rel": [
+        "text-shaping"
+      ],
+      "node": "aiux"
     }
   ],
   "items": [

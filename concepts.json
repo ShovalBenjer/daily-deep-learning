@@ -6516,6 +6516,48 @@
         "text-shaping"
       ],
       "node": "aiux"
+    },
+    {
+      "id": "gpu-buffer",
+      "t": "GPU buffer",
+      "he": "מאגר נתונים על ה-GPU",
+      "d": "בלוק זיכרון על ה-GPU שמחזיק נתונים לכל נקודה ונקרא על ידי ה-shader",
+      "rel": [
+        "shader",
+        "uniform"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "uniform",
+      "t": "Uniform",
+      "he": "פרמטר אחיד",
+      "d": "ערך קטן שזהה לכל הפעלות ה-shader בציור אחד, כמו זמן או הזזה",
+      "rel": [
+        "shader",
+        "gpu-buffer"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "draw-call",
+      "t": "Draw call",
+      "he": "קריאת ציור",
+      "d": "הוראה אחת ל-GPU לצייר buffer עם shader, ועלותה קבועה לכל קריאה",
+      "rel": [
+        "gpu-buffer"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "gpu-readback",
+      "t": "GPU readback",
+      "he": "קריאה חוזרת מה-GPU",
+      "d": "העתקת נתונים מה-GPU ל-CPU, אסינכרונית ועוצרת את הצינור, ולכן נמנעים ממנה בכל פריים",
+      "rel": [
+        "gpu-buffer"
+      ],
+      "node": "aiux"
     }
   ],
   "items": [

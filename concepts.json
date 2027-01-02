@@ -6558,6 +6558,40 @@
         "gpu-buffer"
       ],
       "node": "aiux"
+    },
+    {
+      "id": "layout-engines",
+      "t": "Layout engines",
+      "he": "מנועי פריסה",
+      "d": "שלוש דרכים לחשב גודל ומיקום של צמתים: reflow של הדפדפן, מעבר post-order על עץ, וגרף כוחות לגרף כללי",
+      "rel": [
+        "layout-reflow",
+        "post-order-layout",
+        "force-layout-pairs"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "post-order-layout",
+      "t": "Post-order layout",
+      "he": "פריסת עץ מלמטה למעלה",
+      "d": "מחשבים גודל לכל הילדים לפני ההורה ואז מניחים מלמעלה למטה, ועובד רק על עצים בלי מעגלים",
+      "rel": [
+        "layout-engines",
+        "layout-reflow"
+      ],
+      "node": "aiux"
+    },
+    {
+      "id": "force-layout-pairs",
+      "t": "Force layout pair cost",
+      "he": "עלות זוגות בגרף כוחות",
+      "d": "איטרציה עם דחייה בין כל זוג עולה n(n-1)/2 חישובים, כלומר גדלה בריבוע, ו-Barnes-Hut מורידה אותה בערך ל-n log n",
+      "rel": [
+        "layout-engines",
+        "frame-budget"
+      ],
+      "node": "aiux"
     }
   ],
   "items": [
